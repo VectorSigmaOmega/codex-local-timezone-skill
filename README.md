@@ -1,14 +1,27 @@
 # Codex Local Timezone Skill
 
-Version: `1.0.0`
+Version: `1.0.1`
 
 Tested with: `codex-cli 0.139.0`
 
 License: MIT
 
-This repository publishes the `codex-local-timezone` skill for Codex. It lets you restore or change the Codex CLI launcher timezone patch after a `codex update` or reinstall removes it.
+This repository publishes the `codex-local-timezone` skill for Codex. Its primary purpose is to set a default local timezone for the Codex CLI by patching the installed launcher. It can also restore that setting after a `codex update` or reinstall removes the patch, or change the timezone later.
 
 The skill works by patching the installed `codex.js` launcher so the native Codex process starts with a default `TZ` value such as `Asia/Kolkata`, `America/New_York`, or any other valid IANA timezone.
+
+## OS Support
+
+- `Linux`: supported
+- `macOS`: supported
+- `Windows`: not currently supported or verified
+
+Why Windows is different:
+
+- This skill sets `TZ` using IANA timezone names such as `Asia/Kolkata`.
+- That pattern is standard on Unix-like systems.
+- Windows documents different `TZ` semantics in its C runtime, and the native Windows Codex build has not been verified with this approach.
+- Treat `v1.0.1` as Linux/macOS-focused.
 
 ## Repository Layout
 
@@ -38,7 +51,7 @@ After that, Codex can use the skill by name.
 Ask Codex to use the skill:
 
 ```text
-Use $codex-local-timezone to restore my Codex timezone patch.
+Use $codex-local-timezone to set Codex to Asia/Kolkata.
 ```
 
 Or run the script directly:
@@ -53,6 +66,8 @@ Use another timezone when needed:
 python3 ~/.codex/skills/codex-local-timezone/scripts/patch_codex_launcher_timezone.py --timezone America/New_York
 python3 ~/.codex/skills/codex-local-timezone/scripts/patch_codex_launcher_timezone.py --timezone Europe/Berlin
 ```
+
+If an update removes the patch, rerun the same command to restore it.
 
 ## Verify
 

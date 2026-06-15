@@ -1,13 +1,14 @@
 ---
 name: codex-local-timezone
-description: Restore, change, or verify the Codex CLI local timezone patch by updating the installed launcher to set a default `TZ` value for the native Codex process. Use when a Codex update or reinstall removed the timezone patch, when `/status` or other Codex TUI timestamps show the wrong timezone, or when Codex needs to switch the default timezone to another IANA zone such as `Asia/Kolkata` or `America/New_York`.
+description: Set, restore, change, or verify the Codex CLI local timezone by updating the installed launcher to set a default `TZ` value for the native Codex process. Use when Codex needs a specific local timezone such as `Asia/Kolkata` or `America/New_York`, when `/status` or other Codex TUI timestamps show the wrong timezone, or when a Codex update or reinstall removed the launcher patch.
 ---
 
 # Codex Local Timezone
 
 ## Overview
 
-Reapply the Codex launcher timezone patch after updates, or change it to a different IANA timezone.
+Set a default local timezone for Codex by patching the installed launcher.
+Restore that setting after updates when needed, or change it to a different IANA timezone later.
 Use the bundled script instead of hand-editing the launcher whenever possible.
 
 ## Workflow
@@ -39,6 +40,14 @@ TZ: process.env.TZ || "Asia/Kolkata",
 4. Explain the limitation.
 - This is a launcher patch, not a documented Codex config setting.
 - Future `codex update` or package reinstalls may overwrite the launcher file, so rerun this skill after updates.
+
+## OS Support
+
+- `Linux`: supported
+- `macOS`: supported
+- `Windows`: not currently supported or verified
+
+On Windows, do not assume that `TZ=Asia/Kolkata` will work the same way. The current skill is designed for Unix-like installs and IANA timezone names.
 
 ## Notes
 
