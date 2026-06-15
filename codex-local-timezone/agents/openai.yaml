@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Local Timezone"
+  short_description: "Restore Codex CLI local timezone patch"
+  default_prompt: "Use $codex-local-timezone to restore or change the Codex CLI launcher timezone after an update."
